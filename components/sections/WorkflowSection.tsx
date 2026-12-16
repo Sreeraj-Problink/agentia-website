@@ -1,46 +1,83 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ArrowRight, Zap } from "lucide-react";
+import {
+  Check,
+  MessageSquare,
+  MapPin,
+  CalendarCheck,
+  CreditCard,
+} from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const benefits = [
-  "Automatic task handoffs between sales, ops, and finance",
-  "Zero duplicate data entry across proposals and invoices",
-  "Instant notifications when approvals or milestones complete",
+  {
+    title: "Fewer places to check",
+    description: "One dashboard replaces spreadsheets, chat threads and loose notes.",
+  },
+  {
+    title: "Enter it once",
+    description: "A customer's details follow them from enquiry to booking to payment.",
+  },
+  {
+    title: "Everyone sees the same record",
+    description: "No more asking which version is current.",
+  },
 ];
 
-const workflowSteps = [
+const withAgentiaSteps = [
   {
-    title: "Proposal Signed by Client",
-    time: "Just now",
-    detail: "Contract #CN-8842 approved",
-    status: "Done",
+    icon: MessageSquare,
+    title: "Enquiry received",
+    detail: "Opens in the CRM inbox.",
   },
   {
-    title: "Project Workspace Created",
-    time: "2s later",
-    detail: "12 tasks assigned to Delivery Team",
-    status: "Done",
+    icon: MapPin,
+    title: "Itinerary built",
+    detail: "Started from the same conversation.",
   },
   {
-    title: "Deposit Invoice Sent",
-    time: "4s later",
-    detail: "$6,500 invoice delivered via Stripe",
-    status: "Done",
+    icon: CalendarCheck,
+    title: "Booking confirmed",
+    detail: "Linked to the customer and agent.",
   },
   {
-    title: "Kickoff Call Scheduled",
-    time: "6s later",
-    detail: "Calendar invite sent to 4 attendees",
-    status: "Done",
+    icon: CreditCard,
+    title: "Payment received",
+    detail: "Shows in payments and accounting.",
+  },
+];
+
+const withoutAgentiaSteps = [
+  {
+    icon: MessageSquare,
+    title: "Enquiry in WhatsApp / Email",
+    detail: "Manually copied into a spreadsheet.",
+  },
+  {
+    icon: MapPin,
+    title: "Itinerary built in Docs",
+    detail: "Customer details retyped from scratch.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Booking tracked separately",
+    detail: "Agent updates lost in chat threads.",
+  },
+  {
+    icon: CreditCard,
+    title: "Payment reconciled manually",
+    detail: "Invoices checked against bank statements.",
   },
 ];
 
 export function WorkflowSection() {
+  const [mode, setMode] = useState<"with" | "without">("with");
+  const steps = mode === "with" ? withAgentiaSteps : withoutAgentiaSteps;
+
   return (
-    <section className="bg-[#f3f7ff] py-20 sm:py-28">
+    <section className="bg-[#F5F8FD] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Side */}
@@ -52,85 +89,136 @@ export function WorkflowSection() {
             className="lg:col-span-5"
           >
             <SectionHeader
-              label="Workflow Automation"
+              label="DAILY OPERATIONS"
               title={
                 <>
                   Less switching.
                   <br />
                   Less retyping.
                   <br />
-                  <span className="text-blue-600">More doing.</span>
+                  More done.
                 </>
               }
-              description="Build repeatable operational playbooks that run in the background, freeing your team to focus on high-impact client work."
+              description="Scattered tools mean the same details get entered again and again. Agentia keeps the work in one thread, from the first enquiry to the final payment."
             />
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-8 space-y-5">
               {benefits.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{item}</span>
+                <li key={item.title} className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[#2D60FF]">
+                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#0B1330]">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 text-xs sm:text-sm text-[#4B5675]">
+                      {item.description}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
           </motion.div>
 
-          {/* Right Side: Floating Workflow Management Card */}
+          {/* Right Side */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 flex flex-col items-center"
           >
-            <div className="rounded-3xl border border-blue-100 bg-white p-5 sm:p-7 shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)]">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <Zap className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Client Onboarding Automation
-                    </h3>
-                    <p className="text-xs text-slate-400">
-                      Triggered when deal status = Won
-                    </p>
-                  </div>
+            {/* Top Two-Option Toggle */}
+            <div className="mb-5 inline-flex items-center rounded-xl border border-[#E3E8F3] bg-white p-1 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setMode("without")}
+                className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  mode === "without"
+                    ? "bg-[#2D60FF] text-white shadow-sm"
+                    : "text-[#4B5675] hover:text-[#0B1330]"
+                }`}
+              >
+                Without Agentia
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("with")}
+                className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  mode === "with"
+                    ? "bg-[#2D60FF] text-white shadow-sm"
+                    : "text-[#4B5675] hover:text-[#0B1330]"
+                }`}
+              >
+                With Agentia
+              </button>
+            </div>
+
+            {/* White Rounded Workflow Card Container */}
+            {mode === "with" ? (
+              <div className="w-full max-w-xl rounded-3xl border border-[#E3E8F3] bg-white p-6 sm:p-8 shadow-[0_20px_60px_-15px_rgba(11,19,48,0.08)]">
+                <div className="relative space-y-4">
+                  {/* Vertical Connecting Line */}
+                  <div
+                    className="pointer-events-none absolute left-[27px] top-6 bottom-6 w-[1.5px] bg-[#2D60FF]/30"
+                    aria-hidden="true"
+                  />
+
+                  {withAgentiaSteps.map((step) => {
+                    const Icon = step.icon;
+                    return (
+                      <div
+                        key={step.title}
+                        className="relative z-10 flex items-center justify-between gap-3 rounded-2xl border border-[#E3E8F3] bg-white px-4 py-3.5 shadow-[0_2px_10px_-4px_rgba(11,19,48,0.05)]"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2D60FF]">
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-semibold text-[#0B1330] truncate">
+                              {step.title}
+                            </p>
+                            <p className="text-[11px] sm:text-xs text-[#4B5675] truncate">
+                              {step.detail}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Active
+              </div>
+            ) : (
+              <div
+                className="relative w-full max-w-xl h-[340px] sm:h-[380px] rounded-3xl border border-[#E3E8F3] bg-white shadow-[0_24px_60px_-12px_rgba(45,96,255,0.16)] overflow-hidden"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 12px, #ffffff 12px, #ffffff 24px)",
+                }}
+              >
+                <span className="absolute top-[18%] left-[12%] -rotate-[6deg] rounded-xl border border-dotted border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#0B1330] shadow-xs">
+                  Spreadsheets
+                </span>
+                <span className="absolute top-[24%] right-[12%] rotate-[5deg] rounded-xl border border-dotted border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#0B1330] shadow-xs">
+                  Chat threads
+                </span>
+                <span className="absolute top-[46%] left-[28%] rotate-[3deg] rounded-xl border border-dotted border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#0B1330] shadow-xs">
+                  Paper notes
+                </span>
+                <span className="absolute bottom-[18%] left-[12%] -rotate-[5deg] rounded-xl border border-dotted border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#0B1330] shadow-xs">
+                  Calendars
+                </span>
+                <span className="absolute bottom-[22%] right-[12%] -rotate-[4deg] rounded-xl border border-dotted border-slate-300 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#0B1330] shadow-xs">
+                  Separate invoices
                 </span>
               </div>
-
-              <div className="space-y-3">
-                {workflowSteps.map((step, idx) => (
-                  <div
-                    key={step.title}
-                    className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 sm:p-4"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                        <CheckCircle2 className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs sm:text-sm font-semibold text-slate-900">
-                          {step.title}
-                        </p>
-                        <p className="text-[11px] text-slate-500">{step.detail}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="hidden sm:inline text-[11px] text-slate-400">
-                        {step.time}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-slate-300" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            )}
           </motion.div>
         </div>
       </div>
