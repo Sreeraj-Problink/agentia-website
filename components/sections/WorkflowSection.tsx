@@ -74,7 +74,6 @@ const withoutAgentiaSteps = [
 
 export function WorkflowSection() {
   const [mode, setMode] = useState<"with" | "without">("with");
-  const steps = mode === "with" ? withAgentiaSteps : withoutAgentiaSteps;
 
   return (
     <section className="bg-[#F5F8FD] py-20 sm:py-28">
