@@ -2,14 +2,15 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
-import { Button } from "./Button";
+import { Check, ArrowRight, LucideIcon } from "lucide-react";
 
 interface PricingCardProps {
   name: string;
   subtitle: string;
   price: string;
-  period?: string;
+  period: string;
+  badge?: string;
+  icon: LucideIcon;
   features: string[];
   ctaText: string;
   recommended?: boolean;
@@ -20,7 +21,9 @@ export function PricingCard({
   name,
   subtitle,
   price,
-  period = "/ month",
+  period,
+  badge,
+  icon: Icon,
   features,
   ctaText,
   recommended = false,
@@ -31,55 +34,88 @@ export function PricingCard({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.45, delay: index * 0.1 }}
-      whileHover={{ y: -4 }}
-      className={`relative flex flex-col rounded-3xl p-7 sm:p-8 transition-all ${
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      style={
         recommended
-          ? "bg-gradient-to-b from-blue-50 via-white to-white border-2 border-blue-600 shadow-[0_24px_60px_-15px_rgba(37,99,235,0.28)] lg:-my-4 lg:py-11 z-10"
-          : "bg-white border border-slate-200/90 shadow-[0_10px_35px_-12px_rgba(15,23,42,0.08)]"
+          ? {
+              background:
+                "radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.08) 32%, rgba(255, 255, 255, 0) 62%), #FFFFFF",
+            }
+          : undefined
+      }
+      className={`group relative flex flex-col rounded-[24px] p-7 sm:p-8 will-change-transform transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] motion-reduce:hover:translate-y-0 ${
+        recommended
+          ? "border border-[#5B9BFF]/80 shadow-[0_18px_50px_-10px_rgba(37,99,235,0.22),0_0_24px_-4px_rgba(56,189,248,0.18)] hover:shadow-[0_26px_64px_-10px_rgba(37,99,235,0.28),0_0_32px_-4px_rgba(56,189,248,0.24)] lg:-my-5 lg:py-10 z-10"
+          : "bg-white border border-[#101A35]/15 shadow-[0_18px_48px_-8px_rgba(16,26,53,0.18),0_0_24px_-4px_rgba(16,26,53,0.10)] hover:border-[#CFE2FF] hover:shadow-[0_24px_56px_-8px_rgba(16,26,53,0.24),0_0_28px_-4px_rgba(16,26,53,0.14)]"
       }`}
     >
-      {recommended && (
-        <div className="absolute -top-3.5 right-6 inline-flex items-center rounded-full bg-slate-900 px-3 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm">
-          Recommended
+      {/* Plan Header */}
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              recommended
+                ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/25"
+                : "bg-[#EAF4FF] text-[#2563EB]"
+            }`}
+          >
+            <Icon className="h-5 w-5" />
+          </div>
+          <h3 className="text-lg font-semibold text-[#101A35] leading-snug">
+            {name}
+          </h3>
         </div>
-      )}
 
-      <div className="mb-6">
-        <div className="flex items-center gap-2.5 mb-2">
-          {recommended && (
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-white text-xs font-bold">
-              A
-            </span>
-          )}
-          <h3 className="text-lg font-bold text-slate-900">{name}</h3>
-        </div>
-        <p className="text-xs text-slate-500">{subtitle}</p>
+        {recommended && (
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#101A35] px-3 py-1 text-[11px] font-semibold text-white">
+            ✦ Recommended
+          </span>
+        )}
       </div>
 
-      <div className="mb-6 flex items-baseline gap-1.5">
-        <span className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
+      {/* Subtitle */}
+      <p className="text-xs sm:text-sm leading-relaxed text-[#657087] mb-6 min-h-[40px]">
+        {subtitle}
+      </p>
+
+      {/* Price */}
+      <div className="mb-3 flex items-baseline gap-1.5">
+        <span
+          className={`text-4xl sm:text-[44px] font-extrabold tracking-tight leading-none ${
+            recommended
+              ? "bg-gradient-to-r from-[#101A35] via-[#2563EB] to-[#10C8E0] bg-clip-text text-transparent"
+              : "text-[#101A35]"
+          }`}
+        >
           {price}
         </span>
-        <span className="text-xs font-medium text-slate-400">{period}</span>
+        <span className="text-xs font-medium text-[#657087]">{period}</span>
       </div>
 
+      {/* Optional Savings Badge */}
+      <div className="mb-6 min-h-[26px]">
+        {badge && (
+          <span className="inline-flex items-center rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-semibold text-[#2563EB]">
+            {badge}
+          </span>
+        )}
+      </div>
+
+      {/* Feature List Container */}
       <div
-        className={`mb-7 rounded-2xl p-4 sm:p-5 flex-1 ${
-          recommended ? "bg-blue-50/60 border border-blue-100" : "bg-slate-50/70 border border-slate-100"
+        className={`mb-7 rounded-2xl p-5 flex-1 ${
+          recommended
+            ? "bg-white border border-[#E6ECF5] shadow-[0_8px_24px_-8px_rgba(16,26,53,0.08)]"
+            : "bg-[#F3F7FD] border border-[#E6ECF5]/70"
         }`}
       >
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-          What&apos;s included
-        </p>
-        <ul className="space-y-3">
+        <ul className="space-y-3.5">
           {features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700">
-              <span
-                className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                  recommended ? "bg-blue-600 text-white" : "bg-blue-100 text-blue-600"
-                }`}
-              >
+            <li
+              key={feature}
+              className="flex items-start gap-2.5 text-sm font-medium text-[#101A35]"
+            >
+              <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-white">
                 <Check className="h-2.5 w-2.5 stroke-[3]" />
               </span>
               <span>{feature}</span>
@@ -88,13 +124,18 @@ export function PricingCard({
         </ul>
       </div>
 
-      <Button
-        variant={recommended ? "primary" : "secondary"}
-        size="lg"
-        className="w-full"
+      {/* CTA Button */}
+      <button
+        type="button"
+        className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 ${
+          recommended
+            ? "bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_10px_28px_-4px_rgba(37,99,235,0.5)]"
+            : "bg-white text-[#2563EB] border border-[#E2E8F0] hover:bg-[#F5FAFF] hover:border-[#B8DCFF]"
+        }`}
       >
-        {ctaText}
-      </Button>
+        <span>{ctaText}</span>
+        <ArrowRight className="h-4 w-4" />
+      </button>
     </motion.div>
   );
 }
