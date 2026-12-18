@@ -60,14 +60,16 @@ export function GrowthSection() {
               description="Whether you're a 10-person studio or a 500-person enterprise, Agentia adapts to your structure without forcing painful migrations."
             />
             <div className="mt-7">
-              <Button
-                variant="secondary"
-                size="lg"
-                className="!rounded-[12px] !bg-white hover:!bg-slate-50 !border !border-[#E5E7EB] !text-[#101936] !font-semibold h-[48px] px-5 shadow-[0_4px_14px_-2px_rgba(16,25,54,0.08)] hover:shadow-[0_6px_18px_-2px_rgba(16,25,54,0.12)] transition-all duration-200"
-              >
-                Explore Enterprise
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <a href="https://staging.agantia.com/login" className="inline-block">
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className="!rounded-[12px] !bg-white hover:!bg-slate-50 !border !border-[#E5E7EB] !text-[#101936] !font-semibold h-[48px] px-5 shadow-[0_4px_14px_-2px_rgba(16,25,54,0.08)] hover:shadow-[0_6px_18px_-2px_rgba(16,25,54,0.12)] transition-all duration-200"
+                >
+                  Explore Enterprise
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </a>
             </div>
           </motion.div>
 

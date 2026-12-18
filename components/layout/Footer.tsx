@@ -3,12 +3,10 @@ import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 
 const quickLinks = [
-  { label: "Home", href: "#" },
-  { label: "Features", href: "#features" },
-  { label: "Why Agantia", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#pricing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Why Agentia", href: "/#why-agentia" },
+  { label: "Features", href: "/#operations" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const featureLinks = [
@@ -72,16 +70,9 @@ export function Footer() {
                 <h3 className="text-[11px] font-semibold uppercase tracking-[1.2px] text-[#38BDF8] mb-4">
                   FEATURES
                 </h3>
-                <ul className="space-y-3 text-[13px]">
+                <ul className="space-y-3 text-[13px] text-slate-300">
                   {featureLinks.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-slate-300 hover:text-white transition-colors"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
+                    <li key={link.label}>{link.label}</li>
                   ))}
                 </ul>
               </div>

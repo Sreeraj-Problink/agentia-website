@@ -81,14 +81,18 @@ export function FinalCTA() {
               description="Bring your business processes together and experience a smarter way to manage your operations with Agantia."
             />
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                Get Started
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                Book a Demo
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <a href="https://staging.agantia.com/login" className="w-full sm:w-auto">
+                <Button variant="primary" size="lg" className="w-full sm:w-auto">
+                  Get Started
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </a>
+              <a href="https://staging.agantia.com/login" className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                  Book a Demo
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </a>
             </div>
           </div>
 
