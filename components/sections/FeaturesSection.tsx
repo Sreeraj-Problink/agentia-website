@@ -52,8 +52,8 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="features" className="scroll-mt-20 bg-white py-20 sm:py-28">
+      <div id="why-agentia" className="scroll-mt-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-[796px] text-left mb-14">
           <div className="mb-3 flex items-center gap-3.5">
             <Image

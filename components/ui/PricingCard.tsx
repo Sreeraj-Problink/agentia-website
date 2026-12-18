@@ -125,8 +125,8 @@ export function PricingCard({
       </div>
 
       {/* CTA Button */}
-      <button
-        type="button"
+      <a
+        href="https://staging.agantia.com/login"
         className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 ${
           recommended
             ? "bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_10px_28px_-4px_rgba(37,99,235,0.5)]"
@@ -135,7 +135,7 @@ export function PricingCard({
       >
         <span>{ctaText}</span>
         <ArrowRight className="h-4 w-4" />
-      </button>
+      </a>
     </motion.div>
   );
 }
