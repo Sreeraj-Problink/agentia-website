@@ -1,15 +1,31 @@
+import dynamic from "next/dynamic";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustedCompanies } from "@/components/sections/TrustedCompanies";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
-import { OperationsSection } from "@/components/sections/OperationsSection";
-import { ConnectedWorkspace } from "@/components/sections/ConnectedWorkspace";
-import { WorkflowSection } from "@/components/sections/WorkflowSection";
-import { OverviewSection } from "@/components/sections/OverviewSection";
-import { GrowthSection } from "@/components/sections/GrowthSection";
-import { PricingSection } from "@/components/sections/PricingSection";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+
+const OperationsSection = dynamic(() =>
+  import("@/components/sections/OperationsSection").then((m) => m.OperationsSection)
+);
+const ConnectedWorkspace = dynamic(() =>
+  import("@/components/sections/ConnectedWorkspace").then((m) => m.ConnectedWorkspace)
+);
+const WorkflowSection = dynamic(() =>
+  import("@/components/sections/WorkflowSection").then((m) => m.WorkflowSection)
+);
+const OverviewSection = dynamic(() =>
+  import("@/components/sections/OverviewSection").then((m) => m.OverviewSection)
+);
+const GrowthSection = dynamic(() =>
+  import("@/components/sections/GrowthSection").then((m) => m.GrowthSection)
+);
+const PricingSection = dynamic(() =>
+  import("@/components/sections/PricingSection").then((m) => m.PricingSection)
+);
+const FinalCTA = dynamic(() =>
+  import("@/components/sections/FinalCTA").then((m) => m.FinalCTA)
+);
 
 export default function Home() {
   return (

@@ -161,9 +161,6 @@ export function HeroSection() {
           <div className="relative mx-auto w-full">
             {/* 1. Main Central Dashboard */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.15 }}
               style={
                 shouldReduceMotion
                   ? undefined
@@ -187,6 +184,8 @@ export function HeroSection() {
                   width={1200}
                   height={720}
                   priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 86vw, 900px"
                   className="mx-auto h-auto w-[86%] sm:w-[82%] object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.12)] select-none"
                 />
               </motion.div>
@@ -209,6 +208,7 @@ export function HeroSection() {
                   alt="New Enquiry Notification"
                   width={260}
                   height={90}
+                  sizes="(max-width: 768px) 22vw, 220px"
                   className="h-auto w-full object-contain drop-shadow-[0_14px_28px_rgba(15,23,42,0.12)] select-none"
                 />
               </motion.div>
@@ -231,6 +231,7 @@ export function HeroSection() {
                   alt="Payments by Month Chart"
                   width={340}
                   height={240}
+                  sizes="(max-width: 768px) 28vw, 280px"
                   className="h-auto w-full object-contain drop-shadow-[0_18px_36px_rgba(15,23,42,0.12)] select-none"
                 />
               </motion.div>
@@ -253,6 +254,7 @@ export function HeroSection() {
                   alt="Bookings Panel"
                   width={440}
                   height={320}
+                  sizes="(max-width: 768px) 36vw, 380px"
                   className="h-auto w-full object-contain drop-shadow-[0_20px_40px_rgba(15,23,42,0.14)] select-none"
                 />
               </motion.div>
@@ -275,6 +277,7 @@ export function HeroSection() {
                   alt="Invoices and Proformas Panel"
                   width={460}
                   height={340}
+                  sizes="(max-width: 768px) 38vw, 400px"
                   className="h-auto w-full object-contain drop-shadow-[0_20px_40px_rgba(15,23,42,0.14)] select-none"
                 />
               </motion.div>
@@ -297,6 +300,7 @@ export function HeroSection() {
                   alt="Booking Confirmed Notification"
                   width={280}
                   height={90}
+                  sizes="(max-width: 768px) 24vw, 240px"
                   className="h-auto w-full object-contain drop-shadow-[0_14px_28px_rgba(15,23,42,0.12)] select-none"
                 />
               </motion.div>
