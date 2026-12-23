@@ -3,14 +3,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "About Us", href: "#operations" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Features", href: "/#operations" },
+  { label: "About Us", href: "/#about" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Header() {
@@ -45,7 +46,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-100/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#" className="flex items-center focus:outline-none">
+        <Link href="/" className="flex items-center focus:outline-none">
           <Image
             src="/images/agentia-logo.png"
             alt="Agentia"
@@ -54,7 +55,7 @@ export function Header() {
             priority
             className="h-[43px] w-[124px] object-contain"
           />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
@@ -152,7 +153,7 @@ export function Header() {
                 >
                   {/* Drawer Top Bar: Logo Left, Close (X) Right */}
                   <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-slate-100 px-5">
-                    <a href="#" onClick={closeDrawer} className="flex items-center focus:outline-none">
+                    <Link href="/" onClick={closeDrawer} className="flex items-center focus:outline-none">
                       <Image
                         src="/images/agentia-logo.png"
                         alt="Agentia"
@@ -160,7 +161,7 @@ export function Header() {
                         height={38}
                         className="h-9 w-auto object-contain"
                       />
-                    </a>
+                    </Link>
                     <button
                       ref={closeButtonRef}
                       type="button"
