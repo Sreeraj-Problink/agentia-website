@@ -310,7 +310,7 @@ export function OperationsSection() {
                           transition={{ duration: 0.2 }}
                           className="mt-2"
                         >
-                          <p className="text-xs sm:text-sm leading-relaxed text-[#4B5675]">
+                          <p className="min-h-[3.75rem] sm:min-h-[4.25rem] text-xs sm:text-sm leading-relaxed text-[#4B5675]">
                             {mod.description}
                           </p>
                           <div className="mt-3.5 flex flex-wrap gap-1.5">
