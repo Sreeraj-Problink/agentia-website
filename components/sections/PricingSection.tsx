@@ -58,7 +58,7 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
-      className="relative w-full bg-gradient-to-b from-white via-[#F5FAFF] to-[#EEF5FF] py-20 sm:py-28 overflow-hidden"
+      className="scroll-mt-20 relative w-full bg-gradient-to-b from-white via-[#F5FAFF] to-[#EEF5FF] py-20 sm:py-28 overflow-hidden"
     >
       {/* Subtle Square Grid Pattern in Upper Portion */}
       <div

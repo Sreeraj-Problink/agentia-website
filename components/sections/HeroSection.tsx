@@ -139,7 +139,7 @@ export function HeroSection() {
               <ArrowRight className="h-4 w-4" />
             </Button>
           </a>
-          <a href="#why-agentia" className="w-full sm:w-auto">
+          <a href="#operations" className="w-full sm:w-auto">
             <Button variant="secondary" size="lg" className="w-full sm:w-auto">
               Explore Features
               <ArrowRight className="h-4 w-4" />
