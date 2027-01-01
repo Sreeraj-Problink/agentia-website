@@ -288,7 +288,7 @@ export function OperationsSection() {
                       className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
                         isActive
                           ? "bg-[linear-gradient(120deg,#10C8E0_0%,#2D60FF_100%)] text-white shadow-sm shadow-blue-500/25"
-                          : "bg-slate-100/90 text-[#7C86A5]"
+                          : "bg-slate-100/90 text-[#4B5675]"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
@@ -297,7 +297,7 @@ export function OperationsSection() {
                     <div className="min-w-0 flex-1">
                       <p
                         className={`text-sm sm:text-base font-semibold transition-colors ${
-                          isActive ? "text-[#0B1330]" : "text-[#7C86A5]"
+                          isActive ? "text-[#0B1330]" : "text-[#4B5675]"
                         }`}
                       >
                         {mod.title}
